@@ -5,6 +5,7 @@ describe("Cadastro de contratante", () => {
 
   it("TC0014 - Cadastro de contratante pessoa fisica valido (positivo)", () => {
     cy.visit("/cadastro/empresa");
+    cy.aguardarTela();
     cy.campo("CPF").type(cpfUnico());
     cy.campo("Telefone com DDD").type("81999991234");
     cy.contains("button", "Enviar cadastro").click();
@@ -13,10 +14,7 @@ describe("Cadastro de contratante", () => {
 
   it("TC0015 - Cadastro de empresa com CNPJ invalido (negativo)", () => {
     cy.visit("/cadastro/empresa");
-    // A tela so responde a cliques depois de hidratada: o React marca o elemento com __reactProps.
-    cy.get("input[name=tipo]")
-      .first()
-      .should(($i) => expect(Object.keys($i[0]).some((k) => k.startsWith("__reactProps"))).to.eq(true));
+    cy.aguardarTela();
     cy.contains("label", "Empresa").click();
     cy.campo("Razão social").type("Empresa de Teste Ltda");
     cy.campo("CNPJ (opcional)").type("11111111111111");
